@@ -1,0 +1,19 @@
+# Habilita la reescritura de URLs
+RewriteEngine On
+
+# Asegúrate de que funcione tanto en localhost como en servidor remoto
+RewriteBase /prueba-tecnica/Backend/
+
+# Si el archivo o directorio existe, se sirve normalmente
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Si no existe, se envía todo a index.php (Front Controller)
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Permitir CORS desde el backend (opcional si ya lo haces en PHP)
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>

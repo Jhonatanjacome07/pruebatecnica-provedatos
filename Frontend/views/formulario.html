@@ -1,0 +1,417 @@
+<div class="container mt-4" ng-controller="FormularioController">
+  <div class="card shadow-sm">
+    <div class="card-header bg-light">
+      <h4 class="mb-0">{{ titulo }}</h4>
+    </div>
+
+    <div class="card-body">
+      <ul class="nav nav-tabs" id="empleadoTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="personales-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#personales"
+            type="button"
+            role="tab"
+          >
+            Datos Personales
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="laborales-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#laborales"
+            type="button"
+            role="tab"
+          >
+            Datos Laborales
+          </button>
+        </li>
+      </ul>
+
+      <form name="formularioEmpleado" ng-submit="guardar()" novalidate>
+        <div class="tab-content" id="empleadoTabContent">
+          <div
+            class="tab-pane fade show active p-3"
+            id="personales"
+            role="tabpanel"
+          >
+            <div class="row g-3">
+              <!-- NOMBRES -->
+              <div class="col-md-6">
+                <label for="nombres" class="form-label"
+                  >Nombres <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nombres"
+                  name="nombres"
+                  ng-model="empleado.nombres"
+                  placeholder="Ingrese los nombres del empleado"
+                  required
+                  minlength="2"
+                  ng-class="{'is-invalid': formularioEmpleado.nombres.$touched && formularioEmpleado.nombres.$invalid}"
+                />
+                <div
+                  class="invalid-feedback"
+                  ng-show="formularioEmpleado.nombres.$touched && formularioEmpleado.nombres.$invalid"
+                >
+                  <span ng-show="formularioEmpleado.nombres.$error.required"
+                    >El nombre es obligatorio.</span
+                  >
+                  <span ng-show="formularioEmpleado.nombres.$error.minlength"
+                    >Debe tener al menos 2 caracteres.</span
+                  >
+                </div>
+              </div>
+
+              <!-- APELLIDOS -->
+              <div class="col-md-6">
+                <label for="apellidos" class="form-label"
+                  >Apellidos <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="apellidos"
+                  name="apellidos"
+                  ng-model="empleado.apellidos"
+                  placeholder="Ingrese los apellidos del empleado"
+                  required
+                  minlength="2"
+                  ng-class="{'is-invalid': formularioEmpleado.apellidos.$touched && formularioEmpleado.apellidos.$invalid}"
+                />
+                <div
+                  class="invalid-feedback"
+                  ng-show="formularioEmpleado.apellidos.$touched && formularioEmpleado.apellidos.$invalid"
+                >
+                  <span ng-show="formularioEmpleado.apellidos.$error.required"
+                    >El apellido es obligatorio.</span
+                  >
+                  <span ng-show="formularioEmpleado.apellidos.$error.minlength"
+                    >Debe tener al menos 2 caracteres.</span
+                  >
+                </div>
+              </div>
+
+              <!-- CÉDULA -->
+              <div class="col-md-6">
+                <label for="cedula" class="form-label"
+                  >Cédula <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cedula"
+                  name="cedula"
+                  ng-model="empleado.cedula"
+                  placeholder="Ingrese 10 dígitos (solo números)"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  ng-class="{'is-invalid': formularioEmpleado.cedula.$touched && formularioEmpleado.cedula.$invalid}"
+                />
+                <div
+                  class="invalid-feedback"
+                  ng-show="formularioEmpleado.cedula.$touched && formularioEmpleado.cedula.$invalid"
+                >
+                  <span ng-show="formularioEmpleado.cedula.$error.required"
+                    >La cédula es obligatoria.</span
+                  >
+                  <span ng-show="formularioEmpleado.cedula.$error.pattern"
+                    >Debe contener exactamente 10 números.</span
+                  >
+                </div>
+              </div>
+
+              <!-- PROVINCIA PERSONAL -->
+              <div class="col-md-6">
+                <label for="provincia_personal" class="form-label"
+                  >Provincia</label
+                >
+                <select
+                  id="provincia_personal"
+                  class="form-select"
+                  ng-model="empleado.provincia_personal"
+                  ng-options="prov.id as prov.nombre for prov in listaProvincias"
+                >
+                  <option value="">Escoja una provincia...</option>
+                </select>
+              </div>
+
+              <!-- FECHA DE NACIMIENTO -->
+              <div class="col-md-6">
+                <label for="fecha_nacimiento" class="form-label"
+                  >Fecha de Nacimiento</label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  id="fecha_nacimiento"
+                  name="fecha_nacimiento"
+                  ng-model="empleado.fecha_nacimiento"
+                  max="{{ fechaMaxNacimiento }}"
+                />
+              </div>
+
+              <!-- EMAIL -->
+              <div class="col-md-6">
+                <label for="email" class="form-label"
+                  >Email <span class="text-danger">*</span></label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  ng-model="empleado.email"
+                  placeholder="ejemplo@correo.com"
+                  required
+                  ng-class="{'is-invalid': formularioEmpleado.email.$touched && formularioEmpleado.email.$invalid}"
+                />
+                <div
+                  class="invalid-feedback"
+                  ng-show="formularioEmpleado.email.$touched && formularioEmpleado.email.$invalid"
+                >
+                  <span ng-show="formularioEmpleado.email.$error.required"
+                    >El email es obligatorio.</span
+                  >
+                  <span ng-show="formularioEmpleado.email.$error.email"
+                    >Ingrese un email válido.</span
+                  >
+                </div>
+              </div>
+
+              <!-- OBSERVACIONES PERSONALES -->
+              <div class="col-md-8">
+                <label for="obs_personal" class="form-label"
+                  >Observaciones:</label
+                >
+                <textarea
+                  class="form-control"
+                  id="obs_personal"
+                  name="obs_personal"
+                  rows="5"
+                  ng-model="empleado.obs_personal"
+                  placeholder="Ingrese observaciones sobre datos personales (opcional)"
+                  maxlength="500"
+                ></textarea>
+                <small class="text-muted"
+                  >{{ empleado.obs_personal.length || 0 }}/500 caracteres</small
+                >
+              </div>
+
+              <!-- FOTOGRAFÍA -->
+              <div class="col-md-4">
+                <label class="form-label">Fotografía:</label>
+                <div class="text-center p-3 border rounded bg-light">
+                  <img
+                    ng-src="{{ imagenPreview }}"
+                    id="imgPreview"
+                    alt="Vista previa"
+                    class="img-thumbnail mb-2"
+                    style="
+                      max-width: 150px;
+                      max-height: 150px;
+                      object-fit: cover;
+                    "
+                  />
+
+                  <input
+                    type="file"
+                    class="d-none"
+                    id="inputFoto"
+                    name="inputFoto"
+                    accept="image/jpeg,image/jpg,image/png,image/gif"
+                    onchange="angular.element(this).scope().archivoSeleccionado(this.files)"
+                  />
+
+                  <label
+                    for="inputFoto"
+                    class="btn btn-primary btn-sm w-100 mt-2"
+                  >
+                    <i class="bi bi-upload"></i> Seleccionar Imagen
+                  </label>
+
+                  <div
+                    class="mt-1 text-muted small"
+                    ng-if="nombreArchivoSeleccionado"
+                  >
+                    {{ nombreArchivoSeleccionado }}
+                  </div>
+                  <small class="text-muted d-block mt-1"
+                    >JPG, PNG, GIF (máx. 5MB)</small
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 text-center d-flex gap-2 justify-content-center">
+              <button
+                type="button"
+                class="btn btn-primary"
+                ng-click="irALaborales()"
+              >
+                Continuar a Datos Laborales <i class="bi bi-arrow-right"></i>
+              </button>
+              <a href="#!/" class="btn btn-danger">Salir</a>
+            </div>
+          </div>
+
+          <!-- ==================== TAB DATOS LABORALES ==================== -->
+          <div class="tab-pane fade p-3" id="laborales" role="tabpanel">
+            <div class="row g-3">
+              <!-- FECHA DE INGRESO -->
+              <div class="col-md-6">
+                <label for="fecha_ingreso" class="form-label"
+                  >Fecha de Ingreso</label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  id="fecha_ingreso"
+                  name="fecha_ingreso"
+                  ng-model="empleado.fecha_ingreso"
+                  max="{{ fechaHoy }}"
+                />
+              </div>
+
+              <!-- CARGO -->
+              <div class="col-md-6">
+                <label for="cargo" class="form-label">Cargo</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cargo"
+                  name="cargo"
+                  ng-model="empleado.cargo"
+                  placeholder="Ej: Gerente, Analista, Asistente"
+                />
+              </div>
+
+              <!-- DEPARTAMENTO -->
+              <div class="col-md-6">
+                <label for="departamento" class="form-label"
+                  >Departamento:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="departamento"
+                  name="departamento"
+                  ng-model="empleado.departamento"
+                  placeholder="Ej: Ventas, TI, Recursos Humanos"
+                />
+              </div>
+
+              <!-- PROVINCIA LABORAL -->
+              <div class="col-md-6">
+                <label for="provincia_laboral" class="form-label"
+                  >Provincia:</label
+                >
+                <select
+                  id="provincia_laboral"
+                  class="form-select"
+                  ng-model="empleado.provincia_laboral"
+                  ng-options="prov.id as prov.nombre for prov in listaProvincias"
+                >
+                  <option value="">Escoja una provincia...</option>
+                </select>
+              </div>
+
+              <!-- SUELDO -->
+              <div class="col-md-6">
+                <label for="sueldo" class="form-label">Sueldo:</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="sueldo"
+                    name="sueldo"
+                    ng-model="empleado.sueldo"
+                    placeholder="0.00"
+                    step="0.01"
+                    min="0"
+                  />
+                  <span class="input-group-text">USD</span>
+                </div>
+              </div>
+
+              <!-- JORNADA PARCIAL -->
+              <div class="col-md-6">
+                <label class="form-label">Jornada Parcial</label>
+                <div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="jornada"
+                      id="jornadaSi"
+                      value="Si"
+                      ng-model="empleado.jornada_parcial"
+                    />
+                    <label class="form-check-label" for="jornadaSi">Sí</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="jornada"
+                      id="jornadaNo"
+                      value="No"
+                      ng-model="empleado.jornada_parcial"
+                    />
+                    <label class="form-check-label" for="jornadaNo">No</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- OBSERVACIONES LABORALES -->
+              <div class="col-12">
+                <label for="obs_laboral" class="form-label"
+                  >Observaciones:</label
+                >
+                <textarea
+                  class="form-control"
+                  id="obs_laboral"
+                  name="obs_laboral"
+                  rows="4"
+                  ng-model="empleado.obs_laboral"
+                  placeholder="Ingrese observaciones sobre datos laborales (opcional)"
+                  maxlength="500"
+                ></textarea>
+                <small class="text-muted"
+                  >{{ empleado.obs_laboral.length || 0 }}/500 caracteres</small
+                >
+              </div>
+            </div>
+
+            <div class="mt-4 text-center d-flex gap-2 justify-content-center">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="document.getElementById('personales-tab').click()"
+              >
+                <i class="bi bi-arrow-left"></i> Atrás
+              </button>
+              <button type="submit" class="btn btn-success">Guardar</button>
+              <a
+                ng-href="#!/reporte/{{empleado.codigo_empleado}}"
+                class="btn btn-warning"
+                ng-if="codigo"
+              >
+                Reporte Individual
+              </a>
+              <a href="#!/" class="btn btn-danger">Salir</a>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

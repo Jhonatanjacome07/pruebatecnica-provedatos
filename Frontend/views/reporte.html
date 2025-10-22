@@ -1,0 +1,216 @@
+<div ng-controller="ReporteController">
+  <div class="alert alert-info text-center p-2 mt-3">
+    <h5 class="alert-heading mb-0">{{ tituloReporte }}</h5>
+  </div>
+
+  <table class="table table-borderless table-sm small mb-0">
+    <tbody>
+      <tr>
+        <td><strong>Productos Paraiso del Ecuador S.A</strong></td>
+        <td>
+          <strong>Del:</strong> {{ fechaInicioReporte | date:'dd / MMM / yyyy'
+          }}
+        </td>
+        <td>
+          <strong>Hasta:</strong> {{ fechaFinReporte | date:'dd / MMM / yyyy' }}
+        </td>
+        <td><strong>Usuario:</strong> jhonatan</td>
+        <td><strong>ID:</strong> rpt1</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div
+    class="d-flex justify-content-between bg-light p-2 border-top border-bottom"
+  >
+    <strong class="text-dark">CATALOGO DE EMPLEADOS:</strong>
+    <span class="text-muted">ORDENADO POR: {{ nombreOrden }}</span>
+  </div>
+
+  <div class="table-responsive">
+    <table
+      class="table table-bordered table-sm align-middle"
+      style="font-size: 0.8rem"
+    >
+      <thead class="table-info text-nowrap">
+        <tr>
+          <th class="th-sortable" ng-click="ordenarPor('NOMBRE')">
+            NOMBRE
+            <i
+              ng-if="columnaOrden == 'NOMBRE'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('RUC_CEDULA')">
+            RUC/CEDULA
+            <i
+              ng-if="columnaOrden == 'RUC_CEDULA'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('CODIGO')">
+            CODIGO
+            <i
+              ng-if="columnaOrden == 'CODIGO'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('DIRECCION')">
+            DIRECCION
+            <i
+              ng-if="columnaOrden == 'DIRECCION'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('TELEFONO')">
+            TELEFONO
+            <i
+              ng-if="columnaOrden == 'TELEFONO'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('DIVISION')">
+            DIVISION
+            <i
+              ng-if="columnaOrden == 'DIVISION'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('DEPARTAMENTO')">
+            DEPARTAMENTO
+            <i
+              ng-if="columnaOrden == 'DEPARTAMENTO'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('SECCION')">
+            SECCION
+            <i
+              ng-if="columnaOrden == 'SECCION'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('CARGO')">
+            CARGO
+            <i
+              ng-if="columnaOrden == 'CARGO'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('FEC_ING')">
+            FEC.ING.
+            <i
+              ng-if="columnaOrden == 'FEC_ING'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('STATUS')">
+            STATUS
+            <i
+              ng-if="columnaOrden == 'STATUS'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('SUELDO')">
+            SUELDO
+            <i
+              ng-if="columnaOrden == 'SUELDO'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('DISCAPACIDAD')">
+            CON DISCAPACIDAD
+            <i
+              ng-if="columnaOrden == 'DISCAPACIDAD'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('EMAIL')">
+            EMAIL
+            <i
+              ng-if="columnaOrden == 'EMAIL'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('CATEGORIA')">
+            CATEGORIA
+            <i
+              ng-if="columnaOrden == 'CATEGORIA'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('ESTADO_CIVIL')">
+            ESTADO CIVIL
+            <i
+              ng-if="columnaOrden == 'ESTADO_CIVIL'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('TIPO_SANGRE')">
+            TIPO SANGRE
+            <i
+              ng-if="columnaOrden == 'TIPO_SANGRE'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+          <th class="th-sortable" ng-click="ordenarPor('PROVINCIA')">
+            PROVINCIA
+            <i
+              ng-if="columnaOrden == 'PROVINCIA'"
+              ng-class="{'bi-arrow-up': direccionOrden == 'ASC', 'bi-arrow-down': direccionOrden == 'DESC'}"
+              class="bi"
+            ></i>
+          </th>
+        </tr>
+      </thead>
+      <tbody class="text-nowrap">
+        <tr ng-repeat="empleado in reporteEmpleados">
+          <td>{{ empleado.NOMBRE }}</td>
+          <td>{{ empleado.RUC_CEDULA }}</td>
+          <td>{{ empleado.CODIGO }}</td>
+          <td>{{ empleado.DIRECCION }}</td>
+          <td>{{ empleado.TELEFONO }}</td>
+          <td>{{ empleado.DIVISION }}</td>
+          <td>{{ empleado.DEPARTAMENTO }}</td>
+          <td>{{ empleado.SECCION }}</td>
+          <td>{{ empleado.CARGO }}</td>
+          <td>{{ empleado.FEC_ING | date:'dd/MM/yyyy' }}</td>
+          <td>{{ empleado.STATUS }}</td>
+          <td>{{ empleado.SUELDO }}</td>
+          <td>{{ empleado.CON_DISCAPACIDAD }}</td>
+          <td>{{ empleado.EMAIL }}</td>
+          <td>{{ empleado.CATEGORIA }}</td>
+          <td>{{ empleado.ESTADO_CIVIL }}</td>
+          <td>{{ empleado.TIPO_SANGRE }}</td>
+          <td>{{ empleado.PROVINCIA }}</td>
+        </tr>
+
+        <tr ng-if="!reporteEmpleados || reporteEmpleados.length === 0">
+          <td colspan="18" class="text-center text-muted">
+            No se encontraron empleados para mostrar en el reporte.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="mt-4 text-center">
+    <a href="#!/" class="btn btn-danger">Salir del Reporte</a>
+  </div>
+</div>
